@@ -13,11 +13,11 @@ interface UserListProps {
 export default function UserList({ initialUsers }: UserListProps) {
   const { users, setUsers } = useDashboardStore();
   const [searchTerm, setSearchTerm] = useState("");
-  const [apiIsLoading, setApiIsLoading] = useState(true);
+  const [isLoadingUsers, setisLoadingUsers] = useState(true);
 
   useEffect(() => {
     setUsers(initialUsers);
-    setApiIsLoading(false);
+    setisLoadingUsers(false);
   }, [initialUsers, setUsers]);
 
   const filteredUsers = useMemo(() => {
@@ -32,16 +32,16 @@ export default function UserList({ initialUsers }: UserListProps) {
 
   return (
     <main className="container">
-      <h1>User & Posts Dashboard</h1>
-
+      <h1>Sachina's User Dashboard</h1>
+       <p>Total Users: {users.length}</p>
       <SearchBar
         value={searchTerm}
-        onChange={setSearchTerm}
-        placeholder="Search by name or email"
-      />
+  onChange={setSearchTerm}
+placeholder="Search users by name or email..."
+/>
 
-      {apiIsLoading ? (
-        <p>Loading users...</p>
+      {isLoadingUsers ? (
+<p>Fetching users, please wait...</p>
       ) : filteredUsers.length > 0 ? (
         <div className="grid">
           {filteredUsers.map((user) => (

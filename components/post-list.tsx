@@ -49,15 +49,14 @@ export default function PostList({ userId, initialPosts }: PostListProps) {
         </Link>
       </div>
 
-      <h1>User Posts</h1>
+      <h1>Posts by User {userId}</h1>
 
       <AddPostForm userId={userId} />
 
       {apiIsLoading ? (
         <p>Loading users...</p>
       ) : allPosts.length === 0 ? (
-        <p>No posts available</p>
-      ) : (
+      <p>No posts found for this user.</p>   ) : (
         <>
           <div className="grid">
             {paginatedPosts.map((post) => (
